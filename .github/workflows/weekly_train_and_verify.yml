@@ -1,0 +1,22 @@
+name: CrunchDAO Quant ML Weekly Train & Verify
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 13 * * 6"
+
+jobs:
+  train_and_verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ML Stack
+        run: pip install -r requirements.txt
+      - name: Run Purged K-Fold + Feature Neutralization Pipeline
+        env:
+          CRUNCH_API_KEY: ${{ secrets.CRUNCH_API_KEY }}
+        run: python3 pipeline.py
